@@ -16,7 +16,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: 10.0.x }
       - run: dotnet workload install android
-      - run: dotnet publish android -c Release -p:Kind=${{ matrix.kind == 'release' && '' || matrix.kind }} -p:JavaSdkDirectory=$JAVA_HOME_21_X64 -o out/${{ matrix.kind }}
+      - run: dotnet publish android -c Release -p:Kind=${{ matrix.kind }} -p:JavaSdkDirectory=$JAVA_HOME_21_X64 -o out/${{ matrix.kind }}
+      - run: unzip -l out/release/*-Signed.apk | grep lib/ | awk -F/ '{print $2}' | sort -u | tr '\n' ' ' | grep -x 'arm64-v8a armeabi-v7a '
+        if: matrix.kind == 'release'
       - uses: actions/upload-artifact@v4
         with: { name: "apk-${{ matrix.kind }}", path: "out/${{ matrix.kind }}/*.apk" }
   phone:
