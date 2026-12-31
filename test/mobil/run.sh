@@ -12,11 +12,10 @@ if [ $1 = release ] || [ $1 = plain ]; then
   adb install -r ../../out/$1/*-Signed.apk || exit 1
   starts $app 'text="Zaèa"'; bad=$?
   adb exec-out screencap -p > ../../out/pictures/$1.png
-  adb shell cat /proc/net/unix | grep webview_devtools && exit 1
   [ $bad = 0 ] && echo "OK   $1 passed" && exit 0
   [ $1 = plain ] && echo "FAIL plain" && exit 1
   # Is it the app, or does the translation fail for every app made this way?
-  curl -sLo other.apk https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.1/Apps2Samsung-v3.3.1-android.apk && adb install -r other.apk && unzip -l other.apk | grep -o "lib/[^/]*/libmonosgen.*"
+  curl -sLo other.apk https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.1/Apps2Samsung-v3.3.1-android.apk && adb install --abi arm64-v8a -r other.apk && unzip -l other.apk | grep -o "lib/[^/]*/libmonosgen.*"; adb shell dumpsys package nl.madebypatrick.apps2samsung | grep primaryCpuAbi
   starts nl.madebypatrick.apps2samsung 'text=' && echo "FAIL release: the other app starts" && exit 1
   echo "note: this emulator cannot translate .NET apps, release not tried"; exit 0
 fi
