@@ -28,7 +28,7 @@ async function look(name) { await wait(700); shot(name); await fits(); console.l
   sh('am', 'force-stop', app); sh('logcat', '-c'); sh('am', 'start', '-W', '-n', sh('cmd', 'package', 'resolve-activity', '--brief', app).trim().split(/\s+/).pop());
   await at('Dáme Moju TV', 90000); await look('start');
   // One real touch, to see that the page lies where Android thinks it does.
-  sh('uiautomator', 'dump', '/sdcard/u.xml'); const x = sh('cat', '/sdcard/u.xml').match(/text="Začať"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  let tree = ''; try { sh('uiautomator', 'dump', '/sdcard/u.xml'); tree = sh('cat', '/sdcard/u.xml'); } catch { /* a slow phone */ } const x = tree.match(/text="Začať"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
   if (x) sh('input', 'tap', (+x[1] + +x[3]) >> 1, (+x[2] + +x[4]) >> 1); else { console.log('note: button not in the accessibility tree'); await click('Začať'); }
   await at('Ktorý je tvoj', 60000); await look('tvs');
   await click(kind === 'fake' ? 'QE65Q90R' : 'QE55TEST');
