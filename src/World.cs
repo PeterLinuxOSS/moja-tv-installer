@@ -53,6 +53,9 @@ sealed class World : IWorld, IAsyncDisposable
         catch (Exception e) when (e is HttpRequestException or JsonException or InvalidOperationException || e is OperationCanceledException && !stop.IsCancellationRequested) { return null; }
     }
 
+    /// <summary>A network to search. Some homes have 512 addresses or 1024, with the TV in the other half; more would take minutes.</summary>
+    public static LocalNetwork Home(IPAddress mine, int prefix, string? name = null) => new(mine, LocalNetwork.MaskFromPrefixLength(prefix is > 0 and < 22 ? 22 : prefix), name);
+
     // The way to the TV decides, not the first network card. Nothing is sent.
     public string MyAddress(string ip)
     {

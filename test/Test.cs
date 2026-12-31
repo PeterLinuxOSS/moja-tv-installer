@@ -25,8 +25,22 @@ static class Tests
     static async Task<int> Main(string[] args)
     {
         if (args is ["serve", var port]) { await Serve(int.Parse(port)); return 0; }
+        if (args is ["search", var net])
+        {
+            // The real search as the phone does it, e.g. search 192.168.0.5/23. Only looks.
+            var (from, clock) = (net.Split('/'), System.Diagnostics.Stopwatch.StartNew());
+            foreach (var t in await new World(() => [World.Home(System.Net.IPAddress.Parse(from[0]), int.Parse(from[1]))]).Search(default)) Console.WriteLine($"{t.Ip} {t.Model}");
+            Console.WriteLine($"{clock.Elapsed.TotalSeconds:0} s"); return 0;
+        }
         Environment.SetEnvironmentVariable("MOJATV_DATA", Directory.CreateTempSubdirectory("mojatv").FullName);
 
+        await Test("the TV in the other half of a bigger home network", () =>
+        {
+            static bool Sees(string mine, int prefix, string tv) => World.Home(System.Net.IPAddress.Parse(mine), prefix).Contains(System.Net.IPAddress.Parse(tv));
+            Is(Sees("192.168.0.37", 23, "192.168.1.80"), "/23"); Is(Sees("192.168.0.37", 22, "192.168.3.80"), "/22"); Is(!Sees("192.168.0.37", 24, "192.168.1.80"), "/24");
+            Is(Sees("10.0.4.37", 16, "10.0.7.80") && !Sees("10.0.4.37", 16, "10.0.99.80"), "/16 must stay small"); Is(Sees("192.168.1.5", 0, "192.168.1.80"), "unknown");
+            return Task.CompletedTask;
+        });
         await Test("a new TV: allow, 12345, window, restart, Samsung sign-in, done", async () =>
         {
             var tv = new Fake(); using var e = new Engine(tv, Tick);

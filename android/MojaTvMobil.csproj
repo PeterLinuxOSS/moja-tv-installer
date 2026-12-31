@@ -10,8 +10,8 @@
     <AssemblyName>MojaTvMobil</AssemblyName>
     <ApplicationId>io.github.peterlinuxoss.mojatv</ApplicationId>
     <ApplicationTitle>Moja TV</ApplicationTitle>
-    <ApplicationDisplayVersion>0.2.0</ApplicationDisplayVersion>
-    <ApplicationVersion>200</ApplicationVersion>
+    <ApplicationDisplayVersion>0.2.1</ApplicationDisplayVersion>
+    <ApplicationVersion>201</ApplicationVersion>
     <InvariantGlobalization>true</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- The window's answers are written by reflection; the messages of the framework are shown under "Podrobnosti". -->

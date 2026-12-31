@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>MojaTv.Installer</RootNamespace>
     <AssemblyName>MojaTV-Instalator</AssemblyName>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Product>Moja TV inštalátor</Product>
     <Company>PeterLinuxOSS</Company>
     <Copyright>GPL-3.0-only</Copyright>

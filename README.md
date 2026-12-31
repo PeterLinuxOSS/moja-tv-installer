@@ -2,9 +2,9 @@
 
 Program pre mobil s Androidom a pre Windows, ktorý dá [Moju TV](https://github.com/PeterLinuxOSS/moja-tv) do televízora Samsung.
 
-**[Stiahnuť pre Android](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.2.0/MojaTV.apk)** (Android 8 a novší)
+**[Stiahnuť pre Android](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.2.1/MojaTV.apk)** (Android 8 a novší)
 
-**[Stiahnuť pre Windows](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.2.0/MojaTV-Instalator.exe)**
+**[Stiahnuť pre Windows](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.2.1/MojaTV-Instalator.exe)**
 
 > Skúšobná verzia. Všetky kroky sú otestované s vymysleným televízorom, inštalácia na skutočný ešte nie.
 > Celý postup aj iná cesta sú v [návode](https://peterlinuxoss.github.io/moja-tv/).

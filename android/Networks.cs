@@ -18,8 +18,7 @@ static class Networks
                 if (all.NextElement() is not NetworkInterface one || !one.IsUp || one.IsLoopback) continue;
                 foreach (var a in one.InterfaceAddresses ?? [])
                     if (a.Address?.GetAddress() is { Length: 4 } bytes)
-                        // A wider network would mean thousands of addresses to try; the TV is nearly always in the same 256.
-                        found.Add(new(new IPAddress(bytes), LocalNetwork.MaskFromPrefixLength(Math.Max((int)a.NetworkPrefixLength, 24)), one.Name));
+                        found.Add(World.Home(new IPAddress(bytes), a.NetworkPrefixLength, one.Name));
             }
         }
         catch (SocketException) { /* the TV can still be reached by its address */ }
