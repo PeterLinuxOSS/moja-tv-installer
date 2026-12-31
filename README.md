@@ -2,6 +2,15 @@
 
 Program pre Windows, ktorý dá [Moju TV](https://github.com/PeterLinuxOSS/moja-tv) do televízora Samsung.
 
+**[Stiahnuť skúšobnú verziu](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.1.0/MojaTV-Instalator.exe)**
+
+> Skúšobná verzia. Všetky kroky sú otestované s vymysleným televízorom, inštalácia na skutočný ešte nie.
+> Overený postup je v [návode](https://peterlinuxoss.github.io/moja-tv/).
+
+Windows pri spustení ukáže varovanie, lebo program nie je podpísaný: **Ďalšie informácie** → **Spustiť aj tak**.
+
+Čo urobí:
+
 1. nájde televízor v domácej sieti
 2. otvorí na ňom okienko Developer mode (pošle 1 2 3 4 5 za teba)
 3. povie, čo doň napísať, a počká na reštart
@@ -15,8 +24,9 @@ Televízor musíš raz potvrdiť, nastaviť a reštartovať ty, to za teba žiad
 .NET 10 SDK:
 
 ```
-git clone --recursive <adresa tohto repozitára>
-dotnet publish src -c Release -r win-x64 -o out/win-x64
+git clone --recursive https://github.com/PeterLinuxOSS/moja-tv-installer
+cd moja-tv-installer
+dotnet publish src -c Release -r win-x64 -p:DebugType=none -o out/win-x64
 dotnet run --project test
 ```
 
