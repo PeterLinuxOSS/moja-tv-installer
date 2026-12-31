@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Kind: release (or nothing) = what people get; "try" = the same for the emulator; "fake" = the emulator with a made-up television. -->
+  <!-- Kind: release (or nothing) = what people get; "plain" = the same for the emulator; "try" = also with a way in for the tests; "fake" = the emulator with a made-up television. -->
   <PropertyGroup>
     <TargetFramework>net10.0-android</TargetFramework>
     <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
@@ -22,7 +22,7 @@
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <RunAOTCompilation>false</RunAOTCompilation>
     <RuntimeIdentifiers>android-arm64;android-arm</RuntimeIdentifiers>
-    <RuntimeIdentifiers Condition="'$(Kind)' == 'try' Or '$(Kind)' == 'fake'">android-x64</RuntimeIdentifiers>
+    <RuntimeIdentifiers Condition="'$(Kind)' != '' And '$(Kind)' != 'release'">android-x64</RuntimeIdentifiers>
     <DefineConstants Condition="'$(Kind)' == 'try' Or '$(Kind)' == 'fake'">$(DefineConstants);TRY</DefineConstants>
     <DefineConstants Condition="'$(Kind)' == 'fake'">$(DefineConstants);FAKE</DefineConstants>
   </PropertyGroup>

@@ -56,10 +56,13 @@ sealed class World : IWorld, IAsyncDisposable
     // The way to the TV decides, not the first network card. Nothing is sent.
     public string MyAddress(string ip)
     {
-        if (local != null && LocalNetwork.Containing(local(), IPAddress.Parse(ip)) is { } mine) return mine.Address.ToString();
+        var tv = IPAddress.Parse(ip);
         using var s = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-        s.Connect(IPAddress.Parse(ip), 8001);
-        return ((IPEndPoint)s.LocalEndPoint!).Address.ToString();
+        IPAddress? used = null;
+        try { s.Connect(tv, 8001); used = ((IPEndPoint)s.LocalEndPoint!).Address; } catch (SocketException) when (local != null) { }
+        // A phone can be on Wi-Fi and on mobile data at once; the address has to be one from the TV's network.
+        var near = local?.Invoke().Where(n => n.Contains(tv)).Select(n => n.Address).ToList() ?? [];
+        return (near.Count == 0 || used != null && near.Contains(used) ? used ?? IPAddress.Loopback : near[0]).ToString();
     }
 
     public async Task<bool> Reachable(string ip, CancellationToken stop)

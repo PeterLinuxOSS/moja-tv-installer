@@ -23,6 +23,8 @@ const fits = async () => { const w = await js(own, '[document.documentElement.sc
 async function look(name) { await wait(700); shot(name); await fits(); console.log('OK   ' + name); }
 
 (async () => {
+  // Right after the start the phone still changes its mind which network to use.
+  let net = '', since = Date.now(); await until('one network', () => { const x = (sh('dumpsys', 'connectivity').match(/Active default network: (\S+)/) || [])[1]; if (x !== net) { net = x; since = Date.now(); } return /^\d+$/.test(net) && Date.now() - since > 12000; }, 90000);
   sh('am', 'force-stop', app); sh('logcat', '-c'); sh('am', 'start', '-W', '-n', sh('cmd', 'package', 'resolve-activity', '--brief', app).trim().split(/\s+/).pop());
   await at('Dáme Moju TV', 90000); await look('start');
   // One real touch, to see that the page lies where Android thinks it does.
