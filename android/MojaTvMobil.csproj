@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Kind: empty = what people get; "try" = the same for the emulator; "fake" = the emulator with a made-up television. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MojaTv.Installer</RootNamespace>
+    <AssemblyName>MojaTvMobil</AssemblyName>
+    <ApplicationId>io.github.peterlinuxoss.mojatv</ApplicationId>
+    <ApplicationTitle>Moja TV</ApplicationTitle>
+    <ApplicationDisplayVersion>0.2.0</ApplicationDisplayVersion>
+    <ApplicationVersion>200</ApplicationVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The window's answers are written by reflection; the messages of the framework are shown under "Podrobnosti". -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <!-- The same network code as on a computer, so its faults look the same too. -->
+    <UseNativeHttpHandler>false</UseNativeHttpHandler>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <RuntimeIdentifiers>android-arm64;android-arm</RuntimeIdentifiers>
+    <RuntimeIdentifiers Condition="'$(Kind)' != ''">android-x64</RuntimeIdentifiers>
+    <DefineConstants Condition="'$(Kind)' != ''">$(DefineConstants);TRY</DefineConstants>
+    <DefineConstants Condition="'$(Kind)' == 'fake'">$(DefineConstants);FAKE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="Android.App" />
+    <Using Remove="Android.Widget" />
+    <Compile Include="..\src\*.cs" Exclude="..\src\Program.cs" LinkBase="src" />
+    <Compile Include="..\test\Fake.cs" Condition="'$(Kind)' == 'fake'" />
+    <ProjectReference Include="..\apps2samsung\Apps2Samsung.Core\Apps2Samsung.Core.csproj" />
+    <EmbeddedResource Include="..\src\web\*" LogicalName="web.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\apps2samsung\Apps2Samsung.Desktop\Assets\TizenProfile\ca\vd_*" LogicalName="ca.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

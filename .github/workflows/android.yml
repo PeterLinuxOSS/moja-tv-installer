@@ -1,0 +1,47 @@
+name: Android
+on:
+  push:
+    paths: [android/**, src/**, test/**, .github/workflows/android.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet workload install android
+      - run: |
+          export JAVA_HOME=$JAVA_HOME_21_X64
+          for kind in "" fake try; do
+            rm -rf android/obj android/bin
+            dotnet publish android -c Release -p:Kind=$kind -p:JavaSdkDirectory=$JAVA_HOME -o out/${kind:-release} || exit 1
+          done
+          ls -la out/*
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: "out/*/*.apk" }
+  phone:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: { api: [30, 36] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: out }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: npm install --prefix test/mobil --no-audit --no-fund
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          script: bash test/mobil/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "pictures-${{ matrix.api }}", path: out/pictures }

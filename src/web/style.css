@@ -1,4 +1,5 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--ink:light-dark(#10151f,#f2f4f7);--soft:light-dark(#4a5568,#a9b4c4);--line:light-dark(#c3cad5,#3a4a66);--amber:#ffb020;--dark:#10151f}
+:root{color-scheme:light dark;--bg:#fff;--ink:#10151f;--soft:#4a5568;--line:#c3cad5;--bad:#b3261e;--rail:#e3e7ed;--amber:#ffb020;--dark:#10151f}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--ink:#f2f4f7;--soft:#a9b4c4;--line:#3a4a66;--bad:#ff9d94;--rail:#2a364b}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--bg);color:var(--ink);font:18px/1.55 Lexend,Verdana,"Segoe UI",sans-serif}
 h1,p,ol,ul{margin:0}
@@ -27,7 +28,7 @@ button:disabled{opacity:.55;cursor:default}
 .tvs button{border-radius:14px;width:100%;padding:16px 20px;display:block;text-align:left}.tvs small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
 input{font:inherit;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:210px;min-height:54px}
 summary{cursor:pointer;min-height:44px;padding:9px 0}details form{margin-top:8px}
-.bad{color:light-dark(#b3261e,#ff9d94);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
 .tv{background:#05070b;border-radius:14px;padding:10px;color:#f2f4f7;font-size:16px;line-height:1.4}
 .tv>div{background:#1b2433;border-radius:6px;aspect-ratio:16/10;display:grid;place-content:center;justify-items:center;gap:12px;padding:12px;text-align:center}
 .tv>.off{background:#000}.brand{font-size:30px;font-weight:700;letter-spacing:.06em}
@@ -41,7 +42,7 @@ summary{cursor:pointer;min-height:44px;padding:9px 0}details form{margin-top:8px
 .pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px}
 .pad button{min-height:44px;padding:0;border-radius:12px;justify-content:center}
 .pad .go{font-size:16px}
-.bar{width:100%;height:16px;border-radius:8px;background:light-dark(#e3e7ed,#2a364b);overflow:hidden}.bar i{display:block;height:100%;background:var(--amber);width:0;transition:width .5s}
+.bar{width:100%;height:16px;border-radius:8px;background:var(--rail);overflow:hidden}.bar i{display:block;height:100%;background:var(--amber);width:0;transition:width .5s}
 .wait{width:54px;height:54px;border-radius:50%;border:7px solid var(--line);border-top-color:var(--amber);animation:r 1s linear infinite}
 @keyframes r{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.wait{animation-duration:4s}.bar i{transition:none}}

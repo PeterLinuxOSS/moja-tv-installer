@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Clear text only for the window on this phone and for the way back from Samsung's sign-in. -->
+  <application android:allowBackup="false" android:icon="@mipmap/icon" android:theme="@style/App" android:networkSecurityConfig="@xml/network" android:enableOnBackInvokedCallback="false" />
+</manifest>

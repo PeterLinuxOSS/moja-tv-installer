@@ -5,6 +5,7 @@ using System.Text.Json;
 using Apps2Samsung.Certificate;
 using Apps2Samsung.Install;
 using Apps2Samsung.Interfaces;
+using Apps2Samsung.Models;
 using Apps2Samsung.Packaging;
 using Apps2Samsung.Remote;
 using Apps2Samsung.Sdb;
@@ -20,10 +21,14 @@ sealed class World : IWorld, IAsyncDisposable
     readonly HttpClient web = new() { Timeout = TimeSpan.FromMinutes(5) }, near = new() { Timeout = TimeSpan.FromSeconds(4) };
     readonly Settings settings = new();
     readonly InProcessSdbEngine sdb;
-    readonly NetworkService network = new(maxConcurrentHosts: 64);
+    readonly NetworkService network;
+    readonly Func<List<LocalNetwork>>? local;
 
-    public World()
+    /// <param name="local">The networks of this device where .NET itself cannot list them (Android).</param>
+    public World(Func<List<LocalNetwork>>? local = null)
     {
+        this.local = local;
+        network = new(maxConcurrentHosts: 64, localNetworksProvider: local);
         web.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("MojaTV-Instalator", "1"));
         SdbTcpDevice.KeyDirectory = Files.Keys;
         sdb = new();
@@ -51,6 +56,7 @@ sealed class World : IWorld, IAsyncDisposable
     // The way to the TV decides, not the first network card. Nothing is sent.
     public string MyAddress(string ip)
     {
+        if (local != null && LocalNetwork.Containing(local(), IPAddress.Parse(ip)) is { } mine) return mine.Address.ToString();
         using var s = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
         s.Connect(IPAddress.Parse(ip), 8001);
         return ((IPEndPoint)s.LocalEndPoint!).Address.ToString();
