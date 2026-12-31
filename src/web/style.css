@@ -47,3 +47,4 @@ summary{cursor:pointer;min-height:44px;padding:9px 0}details form{margin-top:8px
 @keyframes r{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.wait{animation-duration:4s}.bar i{transition:none}}
 @media(max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}aside{padding:14px 20px;display:flex;align-items:center;gap:12px}aside img{width:44px;height:44px;margin:0}aside>b{margin:0;font-size:20px}#way{margin:0 0 0 auto;display:flex;gap:8px}#way li{font-size:0;gap:0}#way li::before{font-size:16px}main,main.two{grid-template-columns:minmax(0,1fr);align-content:start;padding:28px 20px}h1{font-size:28px}}
+@supports not (aspect-ratio:1){.tv>div{min-height:170px}.row>*+*,.apps i+i,.dlg div>*+*,#way li+li{margin-left:10px}}

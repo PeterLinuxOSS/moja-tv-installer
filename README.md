@@ -1,12 +1,15 @@
 # Moja TV inštalátor
 
-Program pre Windows, ktorý dá [Moju TV](https://github.com/PeterLinuxOSS/moja-tv) do televízora Samsung.
+Program pre mobil s Androidom a pre Windows, ktorý dá [Moju TV](https://github.com/PeterLinuxOSS/moja-tv) do televízora Samsung.
 
-**[Stiahnuť skúšobnú verziu](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.1.0/MojaTV-Instalator.exe)**
+**[Stiahnuť pre Android](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.2.0/MojaTV.apk)** (Android 8 a novší)
+
+**[Stiahnuť pre Windows](https://github.com/PeterLinuxOSS/moja-tv-installer/releases/download/v0.2.0/MojaTV-Instalator.exe)**
 
 > Skúšobná verzia. Všetky kroky sú otestované s vymysleným televízorom, inštalácia na skutočný ešte nie.
-> Overený postup je v [návode](https://peterlinuxoss.github.io/moja-tv/).
+> Celý postup aj iná cesta sú v [návode](https://peterlinuxoss.github.io/moja-tv/).
 
+Android sa spýta na inštaláciu z neznámeho zdroja, lebo appka nie je z Obchodu Play.
 Windows pri spustení ukáže varovanie, lebo program nie je podpísaný: **Ďalšie informácie** → **Spustiť aj tak**.
 
 Čo urobí:
@@ -29,6 +32,14 @@ cd moja-tv-installer
 dotnet publish src -c Release -r win-x64 -p:DebugType=none -o out/win-x64
 dotnet run --project test
 ```
+
+Android (treba aj `dotnet workload install android`, Android SDK a JDK 21):
+
+```
+dotnet publish android -c Release -o out/release
+```
+
+Appku zostavuje a vo virtuálnom mobile skúša [GitHub](.github/workflows/android.yml). Podpisuje sa mimo neho skriptom [sign.js](android/sign.js).
 
 Testy nepotrebujú televízor. `dotnet run --project test serve 8399` ukáže okno s vymysleným televízorom.
 

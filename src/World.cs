@@ -163,7 +163,7 @@ sealed class World : IWorld, IAsyncDisposable
         _ when e.Message.Contains("[118, -4]") || e.Message.Contains("needs Tizen") || e.Message.Contains("[118, -19]") => "Tento televízor je na Moju TV príliš starý.",
         _ when e.Message.Contains("[118, -12]") => "Televízor povolenie odmietol. Skontroluj, či má internet a správny dátum a čas, a skús znova.",
         _ when e.Message.Contains("[118, -22]") || e.Message.Contains("different certificate") => "V televízore je stará Moja TV. Zmaž ju tam (Aplikácie → Nastavenia) a skús znova.",
-        _ when e.Message.Contains("interrupted") || e is SocketException or IOException or TimeoutException || e.Message.Contains("DUID") => "Televízor neodpovedá. Vytiahni ho na 30 sekúnd zo zásuvky, zapni ho a skús znova.",
+        _ when e.Message.Contains("interrupted") || e.Message.Contains("closed stream") || e is SocketException or IOException or TimeoutException || e.Message.Contains("DUID") => "Televízor neodpovedá. Vytiahni ho na 30 sekúnd zo zásuvky, zapni ho a skús znova.",
         _ => "Televízor aplikáciu neprijal. Skús to znova.",
     };
 

@@ -126,7 +126,7 @@ static class Tests
         });
         await Test("failures are explained in Slovak", () =>
         {
-            foreach (var (text, word) in new[] { ("Not enough free space on the TV [116].", "miesto"), ("The TV refused this package ([118, -4]).", "starý"), ("The TV rejected ([118, -12]: x)", "dátum"), ("refused ([118, -22])", "Zmaž"), ("Connection to the TV was interrupted.", "zásuvky"), ("Install failed: ?", "neprijal") }) Is(World.Explain(new InvalidOperationException(text)).Contains(word), text);
+            foreach (var (text, word) in new[] { ("Not enough free space on the TV [116].", "miesto"), ("The TV refused this package ([118, -4]).", "starý"), ("The TV rejected ([118, -12]: x)", "dátum"), ("refused ([118, -22])", "Zmaž"), ("Connection to the TV was interrupted.", "zásuvky"), ("Install failed: Remote closed stream while reading", "zásuvky"), ("Install failed: ?", "neprijal") }) Is(World.Explain(new InvalidOperationException(text)).Contains(word), text);
             return Task.CompletedTask;
         });
         Directory.Delete(Environment.GetEnvironmentVariable("MOJATV_DATA")!, true);
