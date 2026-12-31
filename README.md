@@ -1,0 +1,30 @@
+# Moja TV inštalátor
+
+Program pre Windows, ktorý dá [Moju TV](https://github.com/PeterLinuxOSS/moja-tv) do televízora Samsung.
+
+1. nájde televízor v domácej sieti
+2. otvorí na ňom okienko Developer mode (pošle 1 2 3 4 5 za teba)
+3. povie, čo doň napísať, a počká na reštart
+4. stiahne Moju TV a nainštaluje ju
+
+Účet Samsung si vypýta, iba keď ho televízor vyžaduje.
+Televízor musíš raz potvrdiť, nastaviť a reštartovať ty, to za teba žiadny program neurobí.
+
+## Zostavenie
+
+.NET 10 SDK:
+
+```
+git clone --recursive <adresa tohto repozitára>
+dotnet publish src -c Release -r win-x64 -o out/win-x64
+dotnet run --project test
+```
+
+Testy nepotrebujú televízor. `dotnet run --project test serve 8399` ukáže okno s vymysleným televízorom.
+
+## Licencia
+
+GPL-3.0-only, pozri [LICENSE](LICENSE).
+Spojenie s televízorom, podpis a inštaláciu robí [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) (Copyright (C) 2025-2026 Patrick Stel and contributors, GPL-3.0-only), nezmenené v priečinku `apps2samsung`.
+Časti tretích strán sú v jeho [NOTICE.md](apps2samsung/NOTICE.md).
+Moja TV nie je produkt spoločnosti Samsung.

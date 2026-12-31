@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType Condition="$([MSBuild]::IsOSPlatform('Windows'))">WinExe</OutputType>
+    <OutputType Condition="!$([MSBuild]::IsOSPlatform('Windows'))">Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MojaTv.Installer</RootNamespace>
+    <AssemblyName>MojaTV-Instalator</AssemblyName>
+    <Version>0.1.0</Version>
+    <Product>Moja TV inštalátor</Product>
+    <Company>PeterLinuxOSS</Company>
+    <Copyright>GPL-3.0-only</Copyright>
+    <ApplicationIcon Condition="Exists('icon.ico')">icon.ico</ApplicationIcon>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\apps2samsung\Apps2Samsung.Core\Apps2Samsung.Core.csproj" />
+    <EmbeddedResource Include="web\*" LogicalName="web.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\apps2samsung\Apps2Samsung.Desktop\Assets\TizenProfile\ca\vd_tizen_dev_author_ca.cer" LogicalName="ca.vd_tizen_dev_author_ca.cer" />
+    <EmbeddedResource Include="..\apps2samsung\Apps2Samsung.Desktop\Assets\TizenProfile\ca\vd_tizen_dev_public2.crt" LogicalName="ca.vd_tizen_dev_public2.crt" />
+    <EmbeddedResource Include="..\apps2samsung\Apps2Samsung.Desktop\Assets\TizenProfile\ca\vd_tizen_dev_partner2.crt" LogicalName="ca.vd_tizen_dev_partner2.crt" />
+  </ItemGroup>
+</Project>

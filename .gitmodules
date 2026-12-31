@@ -1,0 +1,3 @@
+[submodule "apps2samsung"]
+	path = apps2samsung
+	url = https://github.com/Apps2Samsung/Apps2Samsung.git
